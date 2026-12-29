@@ -59,6 +59,18 @@ h1 svg{width:min(69.5vw,calc((100svh - 330px)*2.6));margin-left:-.75vw}
 .cta{flex:none;background:var(--k);color:var(--y);border-radius:99px;font-size:13px;font-weight:600;line-height:50px;letter-spacing:.12em;text-transform:uppercase;padding-inline:28px 26px;transition:background .2s,color .2s}
 .cta:hover{background:#fff;color:var(--k)}
 
+.fxs{display:none;position:absolute;inset:0;overflow:hidden;pointer-events:none}.fxs>*{position:absolute;will-change:transform}
+.fxs svg{color:var(--y)}.fxs i{background:var(--k);border-radius:50%;transform:translateY(-200vh);transform-origin:50% 100%}
+.word{overflow:visible}
+.fx .fxs{display:block}.fx-done .fxs i,.fx-done .fxs canvas:nth-of-type(2){display:none}.fx .ghost{visibility:hidden}
+.word path{stroke:currentColor;stroke-width:0}
+.fx .word path{transition:stroke-width .5s}.fx .word path:last-child{stroke:none}
+.fx:not(.fx-done) .word path{stroke-width:7;stroke-dasharray:1.02 1.2;stroke-dashoffset:1.02;fill-opacity:0}
+.fx:not(.fx-done) .word{will-change:transform}
+.fx .tag,.fx .lead>*{opacity:0;transform:translateY(18px)}
+.fx-in .tag,.fx-in .lead>*{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.fx-in:not(.fx-done) .lead>*{transition-delay:.15s}.fx-in:not(.fx-done) .lead .cta{transition-delay:.3s}
+
 .sub{font:700 clamp(23px,3.05vw,56px)/1.35 'Noto Sans KR',sans-serif;letter-spacing:-.025em;margin-top:clamp(20px,2.3vw,40px)}
 .body{font-size:18px;max-width:476px;margin-top:clamp(20px,2vw,36px);color:#BDBAB0}
 
@@ -130,12 +142,150 @@ footer .wrap{flex-direction:column;align-items:flex-start}
 </div></header>
 <main>
 <section id="home">
+<div class="fxs" aria-hidden="true"><canvas></canvas><svg viewBox="-17.4 -17.4 614.8 766.8"><path fill-rule="evenodd" d="M-19-19H599V751H-19ZM285 732Q196 732 130 705Q65 678 11 620L124 506Q161 545 203 566Q245 586 298 586Q343 586 368 570Q392 555 392 528Q392 503 374 486Q356 470 326 458Q297 445 262 434Q226 422 190 406Q155 389 126 365Q96 341 78 305Q60 269 60 216Q60 148 92 100Q125 52 183 26Q241 0 318 0Q395 0 460 26Q525 52 567 98L453 211Q421 179 388 163Q355 147 316 147Q279 147 258 160Q237 173 237 197Q237 221 255 236Q273 251 302 262Q332 274 368 286Q403 298 438 314Q473 330 502 355Q532 380 550 418Q568 456 568 510Q568 616 494 674Q419 732 285 732Z"/></svg><canvas></canvas><canvas></canvas><i></i></div>
 <svg class="ghost" viewBox="0 0 580 732" aria-hidden="true"><path d="M285 732Q196 732 130 705Q65 678 11 620L124 506Q161 545 203 566Q245 586 298 586Q343 586 368 570Q392 555 392 528Q392 503 374 486Q356 470 326 458Q297 445 262 434Q226 422 190 406Q155 389 126 365Q96 341 78 305Q60 269 60 216Q60 148 92 100Q125 52 183 26Q241 0 318 0Q395 0 460 26Q525 52 567 98L453 211Q421 179 388 163Q355 147 316 147Q279 147 258 160Q237 173 237 197Q237 221 255 236Q273 251 302 262Q332 274 368 286Q403 298 438 314Q473 330 502 355Q532 380 550 418Q568 456 568 510Q568 616 494 674Q419 732 285 732Z"/></svg>
 <div class="wrap">
 <p class="tag">Contents Marketing Company</p>
-<h1><span class="sr">SURE. 콘텐츠 마케팅 컴퍼니</span><svg viewBox="11 0 2633 732" aria-hidden="true"><path d="M285 732Q196 732 130 705Q65 678 11 620L124 506Q161 545 203 566Q245 586 298 586Q343 586 368 570Q392 555 392 528Q392 503 374 486Q356 470 326 458Q297 445 262 434Q226 422 190 406Q155 389 126 365Q96 341 78 305Q60 269 60 216Q60 148 92 100Q125 52 183 26Q241 0 318 0Q395 0 460 26Q525 52 567 98L453 211Q421 179 388 163Q355 147 316 147Q279 147 258 160Q237 173 237 197Q237 221 255 236Q273 251 302 262Q332 274 368 286Q403 298 438 314Q473 330 502 355Q532 380 550 418Q568 456 568 510Q568 616 494 674Q419 732 285 732ZM913 732Q823 732 754 694Q686 657 648 590Q610 523 610 438V12H788V451Q788 489 804 516Q821 544 850 558Q878 573 913 573Q949 573 976 558Q1003 544 1019 517Q1035 490 1035 452V12H1215V439Q1215 524 1177 590Q1139 657 1072 694Q1004 732 913 732ZM1421 434V306H1556Q1600 306 1624 284Q1647 263 1647 226Q1647 190 1624 168Q1600 145 1556 145H1421V12H1581Q1653 12 1708 39Q1762 66 1793 113Q1824 160 1824 223Q1824 286 1792 334Q1761 381 1705 408Q1649 434 1574 434ZM1279 721V12H1458V721ZM1663 721 1457 417 1618 378 1870 721ZM1878 721V12H2057V721ZM2020 721V570H2404V721ZM2020 433V286H2368V433ZM2020 163V12H2398V163ZM2545 732Q2501 732 2473 703Q2445 674 2445 631Q2445 588 2473 559Q2501 530 2545 530Q2588 530 2616 559Q2644 588 2644 631Q2644 674 2616 703Q2588 732 2545 732Z"/></svg></h1>
+<h1><span class="sr">SURE. 콘텐츠 마케팅 컴퍼니</span><svg class="word" viewBox="11 0 2633 732" aria-hidden="true"><path pathLength="1" d="M285 732Q196 732 130 705Q65 678 11 620L124 506Q161 545 203 566Q245 586 298 586Q343 586 368 570Q392 555 392 528Q392 503 374 486Q356 470 326 458Q297 445 262 434Q226 422 190 406Q155 389 126 365Q96 341 78 305Q60 269 60 216Q60 148 92 100Q125 52 183 26Q241 0 318 0Q395 0 460 26Q525 52 567 98L453 211Q421 179 388 163Q355 147 316 147Q279 147 258 160Q237 173 237 197Q237 221 255 236Q273 251 302 262Q332 274 368 286Q403 298 438 314Q473 330 502 355Q532 380 550 418Q568 456 568 510Q568 616 494 674Q419 732 285 732Z"/><path pathLength="1" d="M913 732Q823 732 754 694Q686 657 648 590Q610 523 610 438V12H788V451Q788 489 804 516Q821 544 850 558Q878 573 913 573Q949 573 976 558Q1003 544 1019 517Q1035 490 1035 452V12H1215V439Q1215 524 1177 590Q1139 657 1072 694Q1004 732 913 732Z"/><path pathLength="1" d="M1279 721V12H1581Q1653 12 1708 39Q1762 66 1793 113Q1824 160 1824 223Q1824 286 1792 334Q1761 381 1705 408Q1681 419 1653 425L1870 721H1663L1469 434H1458V721ZM1458 145V306H1556Q1600 306 1624 284Q1647 263 1647 226Q1647 190 1624 168Q1600 145 1556 145H1458Z"/><path pathLength="1" d="M1878 721V12H2398V163H2057V286H2368V433H2057V570H2404V721Z"/><path pathLength="1" d="M2545 732Q2501 732 2473 703Q2445 674 2445 631Q2445 588 2473 559Q2501 530 2545 530Q2588 530 2616 559Q2644 588 2644 631Q2644 674 2616 703Q2588 732 2545 732Z"/></svg></h1>
 <div class="lead"><p>Sure, Why Not?<br>해보자는 한마디로 시작하는 콘텐츠 마케팅.</p><a class="cta" href="#contact">Let's talk</a></div>
 </div></section>
+<script>
+(()=>{
+const root=document.documentElement,home=document.getElementById('home');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const box=home.querySelector('.fxs'),[cs,ci,cd]=box.querySelectorAll('canvas'),frameS=box.querySelector('svg'),ball=box.querySelector('i');
+const ig=cs.getContext('2d'),wg=ci.getContext('2d'),g=cd.getContext('2d');if(!g)return;
+const svg=home.querySelector('.word'),word=[...svg.children],dot=word[4],ghost=home.querySelector('.ghost'),big=ghost.firstElementChild;
+const wp=word.map(p=>new Path2D(p.getAttribute('d'))),sp=new Path2D(big.getAttribute('d'));
+const HIT=1.2,WAVE=1.55,END=HIT+WAVE+.15,TAU=Math.PI*2,Y='#FFD400',K='#111111';
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,R=Math.random,sheet=()=>document.createElement('canvas');
+const io=e=>e<.5?4*e*e*e:1-(-2*e+2)**3/2;
+// Layers, back to front: moving colours, a frame with an S-shaped window, the inked letters, the flying drops.
+// Each frame repaints only the small moving parts; finished ink is never painted twice.
+const wordS=sheet(),dots=[K,'#FFFFFF','#EFAE00','#FFF3B0'].map(c=>{const s=sheet(),x=s.getContext('2d');s.width=s.height=32;x.fillStyle=c;x.beginPath();x.arc(16,16,15,0,TAU);x.fill();return s});
+let W,H,D=1,Q=1,cap=2,rows,wr,sr,vx0=0,vy0=0,vw,vh,k,ks,dx,dy,dr,far,mask,mw,P=[],F=[],t=0,last=0,live=true,done=false,raf=0,mx=-999,my=-999,px=0,py=0,ax=0,ay=0,ae=0,slow=0,seen=0;
+
+// The full stop lands and ink spreads from it: gentle start, steady run, soft finish
+const ease=x=>.6*x*x*(3-2*x)+.4*x*(2-x),reach=u=>far*ease(cl(u/WAVE));
+function when(d){let a=0,b=1;for(let i=0;i<16;i++){const m=(a+b)/2;ease(m)*far<d?a=m:b=m}return b*WAVE}
+function pts(path,box,n){const o=[];let guard=n*12;while(o.length<n&&guard--){const x=box.x+R()*box.width,y=box.y+R()*box.height;if(g.isPointInPath(path,x,y))o.push([x,y])}return o}
+// a drop thrown from the full stop that lands on x,y just as the ink gets there
+function drop(x,y){const d=Math.hypot(x-dx,y-dy),a=Math.atan2(y-dy,x-dx),lift=.2+R()*.75;
+  return{x,y,a:R()*.06,b:Math.max(when(d)*.96,.24),cx:dx+Math.cos(a)*d*(.35+R()*.4)+(R()-.5)*d*.3,cy:dy+Math.sin(a)*d*.4-d*lift*.8-120*k*(1+R())}}
+function at(p,u){ae=cl((u-p.a)/(p.b-p.a));const s=1-(1-ae)**1.5,q=1-s;ax=q*q*dx+2*q*s*p.cx+s*s*p.x;ay=q*q*dy+2*q*s*p.cy+s*s*p.y}
+const put=(el,x,y,w,h)=>{const s=el.style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px'};
+function paint(){
+  const r=Math.min(devicePixelRatio||1,2);D=Math.min(devicePixelRatio||1,cap);
+  put(cs,sr.x,sr.y,sr.w,sr.h);put(frameS,sr.x-sr.w*.03,sr.y-sr.w*.03,sr.w*1.06,sr.h+sr.w*.06);
+  Q=Math.min(1,(cap>1?480:340)/sr.w);cs.width=Math.ceil(sr.w*Q);cs.height=Math.ceil(sr.h*Q);
+  // drops fly over the whole screen at first, later only around the big S
+  let x0=0,y1=Math.min(H,Math.max(wr.y+wr.h,sr.y+sr.h)+40);if(done)x0=Math.max(0,Math.floor(F.reduce((m,p)=>Math.min(m,p.x),W)-70));
+  vx0=x0;vy0=0;vw=W-x0;vh=y1;put(cd,vx0,0,vw,vh);if(!done)D=Math.min(D,W>1100?1:1.5);cd.width=Math.ceil(vw*D);cd.height=Math.ceil(vh*D);
+  if(!done){
+    const c=wordS.getContext('2d'),w=Math.ceil(wr.w*r),h=Math.ceil(wr.h*r);wordS.width=ci.width=w;wordS.height=ci.height=h;put(ci,wr.x,wr.y,w/r,h/r);
+    c.setTransform(k*r,0,0,k*r,-11*k*r,0);c.fillStyle=K;for(let i=0;i<4;i++)c.fill(wp[i]);
+    rows={r,n:Math.ceil(h/2),x:new Int32Array(Math.ceil(h/2)).fill(w)};
+    put(ball,dx-dr,dy-dr,dr*2,dr*2)}
+}
+function size(){
+  const h=home.getBoundingClientRect(),a=svg.getBoundingClientRect(),b=ghost.getBoundingClientRect();
+  W=h.width;H=h.height;wr={x:a.left-h.left,y:a.top-h.top,w:a.width,h:a.height};k=a.width/2633;sr={x:b.left-h.left,y:b.top-h.top,w:b.width,h:b.height};ks=b.width/580;
+  const db=dot.getBBox();dr=db.width/2*k;dx=wr.x+(db.x-11)*k+dr;dy=wr.y+db.y*k+dr;
+  far=1.12*Math.max(Math.hypot(dx-wr.x,dy-wr.y),Math.hypot(sr.x-dx,sr.y-dy),Math.hypot(Math.min(sr.x+sr.w,W)-dx,Math.max(sr.y,0)-dy));
+  g.setTransform(1,0,0,1,0,0);
+  const small=W<700,area=[.22,.27,.27,.24];
+  if(!done){
+    P=word.slice(0,4).flatMap((el,i)=>pts(wp[i],el.getBBox(),(small?420:1000)*area[i]|0).map(([x,y])=>({...drop(wr.x+(x-11)*k,wr.y+y*k),s:(small?.7:1)*(.8+R()*R()*3.4)})));
+    // rough map of where the letters are, so drops can vanish behind them
+    const m=sheet(),c=m.getContext('2d',{willReadFrequently:true});mw=m.width=Math.ceil(W/2);m.height=Math.ceil(H/2);c.setTransform(k/2,0,0,k/2,(wr.x-11*k)/2,wr.y/2);for(let i=0;i<4;i++)c.fill(wp[i]);
+    const px4=c.getImageData(0,0,mw,m.height).data;mask=new Uint8Array(px4.length/4);for(let i=0;i<mask.length;i++)mask[i]=px4[i*4+3]>90?1:0;
+  }
+  const tb=home.querySelector('.tag').getBoundingClientRect(),x0=tb.left-h.left-34,x1=tb.right-h.left+34,y0=tb.top-h.top-36,y1=tb.bottom-h.top+36;
+  F=pts(sp,big.getBBox(),small?300:760).map(([x,y],n)=>{
+    // two in five break away from the left edge and thin out; the rest stay inside as tone on tone
+    const off=n%5<2?R()*R():0,fx=sr.x+x*ks-(off?(x*.35+off*230)*ks:0),fy=sr.y+y*ks+(off?(R()-.5)*60*ks:0);
+    return{...drop(fx,fy),s:(small?.75:1)*(off?(1-off*.75)*(1+R()*2.2):.6+R()*1.5),c:off?(R()<.3?0:R()<.6?1:2):(R()<.45?1:R()<.5?3:2),p:R()*TAU,w:.25+R()*.55,m:off?8+R()*18:3+R()*7,ox:0,oy:0}
+  }).filter(p=>!(p.x>x0&&p.x<x1&&p.y>y0&&p.y<y1));
+  paint();
+}
+// soft closed shape that keeps changing its outline
+const qx=new Float32Array(7),qy=new Float32Array(7);
+function blob(cx,cy,r,ph,sq){const n=7;for(let i=0;i<n;i++){const a=i/n*TAU+ph*.13,z=r*(1+.2*Math.sin(ph*.8+i*2.1)+.12*Math.sin(ph*1.3+i*3.7));qx[i]=cx+Math.cos(a)*z;qy[i]=cy+Math.sin(a)*z*sq}
+  ig.beginPath();ig.moveTo((qx[6]+qx[0])/2,(qy[6]+qy[0])/2);for(let i=0;i<n;i++){const j=(i+1)%n;ig.quadraticCurveTo(qx[i],qy[i],(qx[i]+qx[j])/2,(qy[i]+qy[j])/2)}ig.fill()}
+const B=[[.28,.20,.42,'#FFBF00',.7],[.72,.10,.30,'#FFEB80',.75],[.80,.40,.28,'#FFAE00',.38],[.20,.50,.27,'#FFF6C4',.7],[.62,.62,.38,'#FFC400',.7],[.88,.76,.30,'#FFF0A0',.75],[.36,.88,.38,'#FFB400',.45],[.52,.34,.15,'#FFFFFF',.75],[.70,.82,.13,'#FFFFFF',.55],[.14,.80,.20,'#FFE566',.8]];
+// where the rippling edge of the ink is on line y: left end and right end
+let eL=0,eR=0;
+function edge(y,r){
+  const f=1/Math.min(1,W/1000+.35),A=Math.min(r*.2,46)*Math.min(1,W/1000+.3),v=(y-dy)*f,q=r+A*.35*Math.sin(v*.012+t*2.6),z=q*q-(y-dy)*(y-dy);
+  if(r<1||z<=0){eL=eR=dx;return false}
+  const m=Math.sqrt(z),e=Math.min(1,m/(A*2+1))*A;eL=dx-m+e*(.62*Math.sin(v*.024+t*4.6)+.38*Math.sin(v*.051-t*6.2));eR=dx+m+e*(.62*Math.sin(v*.021-t*4.2)+.38*Math.sin(v*.047+t*5.8));return true;
+}
+function colours(u){
+  const r=reach(u);if(!done&&u<=0)return;
+  ig.setTransform(ks*Q,0,0,ks*Q,0,0);ig.globalAlpha=1;ig.fillStyle='#F2C200';ig.fillRect(0,0,582,740);
+  for(let i=0;i<B.length;i++){const b=B[i],w=t*.42+i*1.9;ig.globalAlpha=b[4];ig.fillStyle=b[3];blob((b[0]+.10*Math.sin(w)+px*.03*(i%3))*580,(b[1]+.07*Math.cos(w*.83))*732,b[2]*560*(1+.08*Math.sin(w*.6)),t*.7+i*4,.92)}
+  if(done)return;
+  // background colour over whatever the ink has not reached yet
+  ig.globalAlpha=1;ig.fillStyle=Y;ig.setTransform(1,0,0,1,0,0);const w=cs.width,h=cs.height;
+  for(let y=0;y<h;y++){if(!edge(sr.y+(y+.5)/Q,r)){ig.fillRect(0,y,w,1);continue}const a=(eL-sr.x)*Q,b=(eR-sr.x)*Q;if(a>0)ig.fillRect(0,y,a,1);if(b<w)ig.fillRect(b,y,w-b,1)}
+}
+// add only the newly inked slice of each line; ink that is down stays down
+function soak(u){
+  if(u<=0)return;const r=reach(u),q=rows.r,x=rows.x;
+  for(let i=0;i<rows.n;i++){const o=x[i];if(!o)continue;if(!edge(wr.y+(i*2+1)/q,r))continue;const n=u>=WAVE?0:Math.max(0,Math.floor((eL-wr.x)*q));if(n<o){wg.drawImage(wordS,n,i*2,o-n,2,n,i*2,o-n,2);x[i]=n}}
+}
+function specks(u){
+  for(let i=0;i<F.length;i++){const p=F[i];let x=p.x,y=p.y,z=p.s,f=1;
+    if(!done){if(u<p.a)continue;at(p,u);x=ax;y=ay;z*=cl(ae*3);f=cl((u-p.b)/.8);}
+    x+=(Math.sin(t*p.w+p.p)*p.m+px*22)*f;y+=(Math.cos(t*p.w*.8+p.p)*p.m+py*16)*f;
+    if(mx>-900||p.ox||p.oy){const vx=x-mx,vy=y-my,q=vx*vx+vy*vy;let fx=0,fy=0;if(q<16900&&q>1){const n=Math.sqrt(q),w=(1-n/130)*38;fx=vx/n*w;fy=vy/n*w}
+      p.ox+=(fx-p.ox)*.1;p.oy+=(fy-p.oy)*.1;if(Math.abs(p.ox)+Math.abs(p.oy)<.02&&!fx&&!fy)p.ox=p.oy=0;x+=p.ox;y+=p.oy}
+    if(!done&&(mask[(y>>1)*mw+(x>>1)]||mask[(y>>1)*mw+(x-z-1>>1)]))continue;
+    g.drawImage(dots[p.c],x-z,y-z,z*2,z*2)}
+}
+function drops(u){
+  for(let i=0;i<P.length;i++){const p=P[i];if(u<p.a||u>p.b+.16)continue;at(p,u);if(mask[(ay>>1)*mw+(ax>>1)])continue;
+    const z=p.s*cl(ae*4)*(1-cl((u-p.b-.04)/.12));if(z>.05)g.drawImage(dots[0],ax-z,ay-z,z*2,z*2)}
+}
+function stop(){
+  const u=t-HIT,f=cl(u/.42+1);if(f<=0)return;let y=0,q=0;
+  if(u<0)y=-(dy+80)*(1-f*f);else if(u<1)q=.36*Math.exp(-7*u)*Math.cos(19*u);
+  ball.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${(1+q*.7).toFixed(3)},${(1-q).toFixed(3)})`;
+}
+let drawn=-1;
+function outline(){const a=Math.min(t,1.35);if(a===drawn)return;drawn=a;for(let i=0;i<4;i++)word[i].style.strokeDashoffset=1.02-1.02*io(cl((a-.08-i*.1)/.85))}
+let lx=9,ly=9,step=1/60;
+function draw(){
+  const u=t-HIT;colours(u);
+  if(Math.abs(px-lx)+Math.abs(py-ly)>.001){lx=px;ly=py;cs.style.transform=frameS.style.transform=`translate3d(${(px*14).toFixed(2)}px,${(py*10).toFixed(2)}px,0)`}
+  if(!done){soak(u);stop();if(u<=0)return}
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cd.width,cd.height);g.setTransform(D,0,0,D,-vx0*D,0);specks(u);if(!done)drops(u);
+}
+function rehearse(){
+  const t0=t,x=rows.x.slice();for(let i=1;i<6;i++){t=HIT+WAVE*i/6;const u=t-HIT;colours(u);soak(u);g.setTransform(D,0,0,D,0,0);specks(u);drops(u)}
+  t=t0;rows.x.set(x);wg.clearRect(0,0,ci.width,ci.height);ig.globalAlpha=1;ig.setTransform(1,0,0,1,0,0);ig.fillStyle=Y;ig.fillRect(0,0,cs.width,cs.height);g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cd.width,cd.height);
+}
+function frame(now){
+  raf=0;const gap=now-last,dt=cl(gap/1000,0,.05);last=now;step+=(dt-step)*.3;t+=step;
+  // a device that cannot keep up gets a lighter canvas instead of a jerky one
+  if(cap>1&&++seen>6){slow=slow*.9+gap*.1;if(slow>21&&seen>16){cap=cap>1.5?1.5:1;seen=0;slow=16;if(done||t<HIT)paint();else{const c=cd;D=Math.min(D,cap);c.width=Math.ceil(vw*D);c.height=Math.ceil(vh*D)}}}
+  px+=((mx>-900?mx/W-.5:0)-px)*.05;py+=((my>-900?my/H-.5:0)-py)*.05;
+  if(!done){outline();if(t>HIT+.5)root.classList.add('fx-in');if(t>END){done=true;P=[];mask=null;paint();word.forEach(p=>p.removeAttribute('style'));root.classList.add('fx-done')}}
+  draw();go();
+}
+function go(){if(live&&!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
+const wake=()=>{last=performance.now();seen=0;slow=16;go()};
+try{
+  root.classList.add('fx');
+  if(location.hash&&location.hash!=='#home'){t=END;root.classList.add('fx-in')}
+  size();if(t<HIT){outline();rehearse()}draw();wake();
+  new IntersectionObserver(e=>{live=e[0].isIntersecting;live?wake():(cancelAnimationFrame(raf),raf=0)}).observe(home);
+  let w=innerWidth,rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==w||Math.abs(home.clientHeight-H)>1){w=innerWidth;size();draw()}},120)});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+  if(matchMedia('(hover:hover)').matches){home.addEventListener('pointermove',e=>{const h=home.getBoundingClientRect();mx=e.clientX-h.left;my=e.clientY-h.top});home.addEventListener('pointerleave',()=>{mx=my=-999})}
+}catch(e){root.classList.remove('fx','fx-in');word.forEach(p=>p.removeAttribute('style'))}
+})();
+</script>
 
 <section id="about" class="ink"><div class="wrap">
 <p class="eyebrow">About</p>
