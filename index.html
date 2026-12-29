@@ -82,6 +82,7 @@ h1 svg{width:min(69.5vw,calc((100svh - 330px)*2.6));margin-left:-.75vw}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:600;letter-spacing:.1em;color:#55534D;margin-top:14px}
 .refs h3{font-size:32px;line-height:1.3;letter-spacing:-.04em;margin-top:4px}
 .refs p{font-size:15px;color:#3E3C37;margin-top:4px}
+.refs:not(:has(h3)){gap:28px}
 .note{font-size:13px;color:#55534D;margin-top:44px}
 
 #contact{padding-bottom:clamp(72px,11.1vw,190px)}
@@ -115,7 +116,7 @@ footer .wrap{flex-wrap:wrap}
 }
 @media(max-width:480px){
 .values{grid-template-columns:1fr}.values li,.values li:first-child{border-left:0;padding:22px 0 26px}.values li+li{border-top:2px solid}.values h3{margin-block:12px 10px;font-size:30px}.values p{max-width:none;font-size:16px}
-.refs{grid-template-columns:1fr}
+.refs{grid-template-columns:1fr}.refs:not(:has(h3)){grid-template-columns:1fr 1fr;gap:12px}.refs:not(:has(h3)) .pic span{font-size:12px;letter-spacing:.12em}
 footer .wrap{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -126,7 +127,7 @@ footer .wrap{flex-direction:column;align-items:flex-start}
 <header id="top"><div class="wrap">
 <a class="logo" href="#home" aria-label="SURE 홈"><svg viewBox="0 0 2650 732" aria-hidden="true"><path d="M285 732Q196 732 130 705Q65 678 11 620L124 506Q161 545 203 566Q245 586 298 586Q343 586 368 570Q392 555 392 528Q392 503 374 486Q356 470 326 458Q297 445 262 434Q226 422 190 406Q155 389 126 365Q96 341 78 305Q60 269 60 216Q60 148 92 100Q125 52 183 26Q241 0 318 0Q395 0 460 26Q525 52 567 98L453 211Q421 179 388 163Q355 147 316 147Q279 147 258 160Q237 173 237 197Q237 221 255 236Q273 251 302 262Q332 274 368 286Q403 298 438 314Q473 330 502 355Q532 380 550 418Q568 456 568 510Q568 616 494 674Q419 732 285 732ZM913 732Q823 732 754 694Q686 657 648 590Q610 523 610 438V12H788V451Q788 489 804 516Q821 544 850 558Q878 573 913 573Q949 573 976 558Q1003 544 1019 517Q1035 490 1035 452V12H1215V439Q1215 524 1177 590Q1139 657 1072 694Q1004 732 913 732ZM1421 434V306H1556Q1600 306 1624 284Q1647 263 1647 226Q1647 190 1624 168Q1600 145 1556 145H1421V12H1581Q1653 12 1708 39Q1762 66 1793 113Q1824 160 1824 223Q1824 286 1792 334Q1761 381 1705 408Q1649 434 1574 434ZM1279 721V12H1458V721ZM1663 721 1457 417 1618 378 1870 721ZM1878 721V12H2057V721ZM2020 721V570H2404V721ZM2020 433V286H2368V433ZM2020 163V12H2398V163ZM2545 732Q2501 732 2473 703Q2445 674 2445 631Q2445 588 2473 559Q2501 530 2545 530Q2588 530 2616 559Q2644 588 2644 631Q2644 674 2616 703Q2588 732 2545 732Z"/></svg></a>
 <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="주 메뉴"><a href="#about">About</a><a href="#values">Values</a><a href="#what">What we do</a><a href="#contact">Contact</a></nav>
+<nav id="nav" aria-label="주 메뉴"><a href="#about">About</a><a href="#values">Values</a><a href="#what">What we do</a><a href="#references">References</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main>
 <section id="home">
@@ -154,6 +155,13 @@ footer .wrap{flex-direction:column;align-items:flex-start}
 <p class="eyebrow">What we do</p>
 <h2>Contents<br>that sell.</h2>
 <ul class="services"><li><span class="no">01</span><div><h3>PPL 광고대행</h3></div><p>방송과 영상 콘텐츠 안에서 브랜드가 자연스럽게 노출되도록 PPL을 기획하고 제안하며, 광고주를 대신해 집행까지 맡아 진행합니다.</p></li><li><span class="no">02</span><div><h3>콘텐츠 마케팅</h3></div><p>콘텐츠가 더 큰 수익을 낼 수 있도록 PPL, 제작지원, 라이선스, IP&nbsp;부가사업, 가상광고 등 광고 상품을 설계하고 판매합니다. 작품의 흐름은 지키면서 가치는 높이는 마케팅 총괄입니다.</p></li><li><span class="no">03</span><div><h3>브랜드 커머스 연계 파트너십</h3></div><p>콘텐츠에서 만든 관심이 판매로 이어지도록, 브랜드와 커머스를 연결하는 파트너십을 제안합니다.</p></li></ul>
+</div></section>
+
+<section id="references" class="paper"><div class="wrap">
+<p class="eyebrow">References</p>
+<h2>Work we<br>are proud of.</h2>
+<ul class="refs"><li><div class="pic"><span>COMING SOON</span></div></li><li><div class="pic"><span>COMING SOON</span></div></li><li><div class="pic"><span>COMING SOON</span></div></li><li><div class="pic"><span>COMING SOON</span></div></li><li><div class="pic"><span>COMING SOON</span></div></li><li><div class="pic"><span>COMING SOON</span></div></li></ul>
+<p class="note">* 레퍼런스는 곧 업데이트됩니다.</p>
 </div></section>
 
 <section id="contact" class="ink"><div class="wrap">
