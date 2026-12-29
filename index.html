@@ -157,7 +157,7 @@ const box=home.querySelector('.fxs'),[cs,ci,cd]=box.querySelectorAll('canvas'),f
 const ig=cs.getContext('2d'),wg=ci.getContext('2d'),g=cd.getContext('2d');if(!g)return;
 const svg=home.querySelector('.word'),word=[...svg.children],dot=word[4],ghost=home.querySelector('.ghost'),big=ghost.firstElementChild;
 const wp=word.map(p=>new Path2D(p.getAttribute('d'))),sp=new Path2D(big.getAttribute('d'));
-const HIT=1.2,WAVE=.8,END=HIT+WAVE+.15,TAU=Math.PI*2,Y='#FFD400',K='#111111';
+const HIT=1.2,WAVE=1,END=HIT+WAVE+.15,TAU=Math.PI*2,Y='#FFD400',K='#111111';
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,R=Math.random,sheet=()=>document.createElement('canvas');
 const io=e=>e<.5?4*e*e*e:1-(-2*e+2)**3/2;
 // Layers, back to front: moving colours, a frame with an S-shaped window, the inked letters, the flying drops.
@@ -171,7 +171,7 @@ function when(d){let a=0,b=1;for(let i=0;i<16;i++){const m=(a+b)/2;ease(m)*far<d
 function pts(path,box,n){const o=[];let guard=n*12;while(o.length<n&&guard--){const x=box.x+R()*box.width,y=box.y+R()*box.height;if(g.isPointInPath(path,x,y))o.push([x,y])}return o}
 // a drop thrown from the full stop that lands on x,y just as the ink gets there
 function drop(x,y){const d=Math.hypot(x-dx,y-dy),a=Math.atan2(y-dy,x-dx),lift=.2+R()*.75;
-  return{x,y,a:R()*.05,b:Math.max(when(d)*.96,.18),cx:dx+Math.cos(a)*d*(.35+R()*.4)+(R()-.5)*d*.3,cy:dy+Math.sin(a)*d*.4-d*lift*.8-120*k*(1+R())}}
+  return{x,y,a:R()*.05,b:Math.max(when(d)*.96,.2),cx:dx+Math.cos(a)*d*(.35+R()*.4)+(R()-.5)*d*.3,cy:dy+Math.sin(a)*d*.4-d*lift*.8-120*k*(1+R())}}
 function at(p,u){ae=cl((u-p.a)/(p.b-p.a));const s=1-(1-ae)**1.5,q=1-s;ax=q*q*dx+2*q*s*p.cx+s*s*p.x;ay=q*q*dy+2*q*s*p.cy+s*s*p.y}
 const put=(el,x,y,w,h)=>{const s=el.style;s.left=x+'px';s.top=y+'px';s.width=w+'px';s.height=h+'px'};
 function paint(){
@@ -270,7 +270,7 @@ function frame(now){
   // a device that cannot keep up gets a lighter canvas instead of a jerky one
   if(cap>1&&++seen>6){slow=slow*.9+gap*.1;if(slow>21&&seen>16){cap=cap>1.5?1.5:1;seen=0;slow=16;if(done||t<HIT)paint();else{const c=cd;D=Math.min(D,cap);c.width=Math.ceil(vw*D);c.height=Math.ceil(vh*D)}}}
   px+=((mx>-900?mx/W-.5:0)-px)*.05;py+=((my>-900?my/H-.5:0)-py)*.05;
-  if(!done){outline();if(t>HIT+.3)root.classList.add('fx-in');if(t>END){done=true;P=[];mask=null;paint();word.forEach(p=>p.removeAttribute('style'));root.classList.add('fx-done')}}
+  if(!done){outline();if(t>HIT+.35)root.classList.add('fx-in');if(t>END){done=true;P=[];mask=null;paint();word.forEach(p=>p.removeAttribute('style'));root.classList.add('fx-done')}}
   draw();go();
 }
 function go(){if(live&&!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
